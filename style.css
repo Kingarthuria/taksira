@@ -29,11 +29,28 @@ h1, h2, h3 { text-wrap: balance; word-spacing: .08em; }
 /* Wadah skrip penggulir tidak perlu tempat */
 [data-testid="stElementContainer"]:has(.ke-atas) { display: none; }
 
+/* ---------- Pembuka: garis mobil, tulisan, garis bawah, lalu layar hitam terangkat ---------- */
+[data-testid="stElementContainer"]:has(.pembuka) { position: absolute; }
+.pembuka { position: fixed; inset: 0; z-index: 1000000; display: grid; place-items: center; background: #000; animation: tirai .7s 2.3s cubic-bezier(.76, 0, .24, 1) both; }
+.pembuka > div { display: grid; width: min(480px, 72vw); animation: logo-pergi .5s 2.2s ease-in both; }
+.pembuka img { grid-area: 1 / 1; width: 100%; height: auto; }
+.pembuka .mobil { animation: gores 1s .2s cubic-bezier(.65, 0, .2, 1) both; }
+.pembuka .tulisan { animation: gores .6s .85s cubic-bezier(.2, .7, .2, 1) both, melaju .6s .85s cubic-bezier(.2, .7, .2, 1) both; }
+.pembuka .garis { animation: gores .5s 1.25s cubic-bezier(.3, .6, .2, 1) both; }
+@keyframes gores { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes melaju { from { transform: translateX(-7%); } }
+@keyframes logo-pergi { to { transform: translateY(-24px); opacity: 0; } }
+@keyframes tirai { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); visibility: hidden; } }
+@keyframes pudar { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .pembuka { animation: pudar .3s 1s both; }
+  .pembuka :is(div, img) { animation: none; }
+}
+
 /* ---------- Menu ---------- */
 .st-key-bilah { justify-content: space-between; flex-wrap: nowrap; margin-bottom: 8px; }
-.merek { display: flex; align-items: center; gap: 10px; }
-.merek img { width: 42px; height: 42px; }
-.merek strong { font: 700 1.45rem/1 var(--judul); letter-spacing: -.03em; }
+.merek { display: flex; align-items: center; }
+.merek img { width: auto; height: 48px; }
 .st-key-menu { width: auto; flex: none; flex-wrap: nowrap; gap: 4px; padding: 5px; background: #fff; border-radius: 999px; box-shadow: var(--bayang); }
 [data-testid="stLayoutWrapper"]:has(> .st-key-menu), .st-key-menu > *, .st-key-menu [class*="st-key-menu_"] { width: auto; flex: none; }
 .st-key-menu a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: transparent; }

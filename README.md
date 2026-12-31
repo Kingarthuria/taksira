@@ -20,7 +20,7 @@ Tugas Data Mining (semester 5): menaksir harga (`price`) mobil bekas dari spesif
 | `models/model_sederhana.joblib` | Model dari notebook utama |
 | `models/angka_lazim.csv` | mpg dan pajak jalan yang lazim per mobil, untuk contoh isian di aplikasi, dan banyaknya iklan tiap tipe (dibuat `design/hitung_angka_lazim.py`) |
 | `app.py`, `halaman/`, `taksiran.py`, `style.css` | Aplikasi Streamlit untuk menaksir harga |
-| `tampilan.py`, `logo_simbol.svg`, `gambar/`, `logo_merek/`, `.streamlit/config.toml` | Nama, logo, foto mobil, logo merek, dan warna aplikasi (Taksira) |
+| `tampilan.py`, `logo.svg`, `logo_simbol.svg`, `gambar/`, `logo_merek/`, `.streamlit/config.toml` | Nama, logo, foto mobil, logo merek, dan warna aplikasi (Taksira) |
 | `design/` | Catatan desain (`CATATAN_DESAIN.md`), skrip sumber angka di aplikasi, dan skrip penyiapan foto mobil |
 | `reference/` | Daftar jurnal dan project lain yang dirujuk, dengan catatan tiap sumbernya |
 | `requirements.txt` | Versi paket Python untuk aplikasi |
