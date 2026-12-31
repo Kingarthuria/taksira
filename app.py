@@ -21,7 +21,7 @@ st.html(FOLDER / "style.css")          # berlaku untuk semua halaman
 # Pembuka: logo di layar hitam, sekali tiap website dibuka. Isinya harus selalu sama dan tetap di urutan ini:
 # begitu Streamlit membuatnya ulang, animasinya ikut terputar lagi
 st.html('<div class="pembuka" aria-hidden="true"><div>' + "".join(
-    f'<img class="{lapis}" src="{gambar(f"gambar/pembuka/{lapis}.svg")}" alt="">' for lapis in ("mobil", "tulisan", "garis")) + "</div></div>")
+    f'<img class="logo-{lapis}" src="{gambar(f"gambar/pembuka/{lapis}.svg")}" alt="">' for lapis in ("mobil", "tulisan", "garis")) + "</div></div>")
 
 # Menu buatan sendiri: di atas pada layar lebar, melayang di bawah pada HP (diatur di style.css)
 with st.container(key="bilah", horizontal=True, vertical_alignment="center"):

@@ -34,9 +34,9 @@ h1, h2, h3 { text-wrap: balance; word-spacing: .08em; }
 .pembuka { position: fixed; inset: 0; z-index: 1000000; display: grid; place-items: center; background: #000; animation: tirai .7s 2.3s cubic-bezier(.76, 0, .24, 1) both; }
 .pembuka > div { display: grid; width: min(480px, 72vw); animation: logo-pergi .5s 2.2s ease-in both; }
 .pembuka img { grid-area: 1 / 1; width: 100%; height: auto; }
-.pembuka .mobil { animation: gores 1s .2s cubic-bezier(.65, 0, .2, 1) both; }
-.pembuka .tulisan { animation: gores .6s .85s cubic-bezier(.2, .7, .2, 1) both, melaju .6s .85s cubic-bezier(.2, .7, .2, 1) both; }
-.pembuka .garis { animation: gores .5s 1.25s cubic-bezier(.3, .6, .2, 1) both; }
+.pembuka .logo-mobil { animation: gores 1s .2s cubic-bezier(.65, 0, .2, 1) both; }
+.pembuka .logo-tulisan { animation: gores .6s .85s cubic-bezier(.2, .7, .2, 1) both, melaju .6s .85s cubic-bezier(.2, .7, .2, 1) both; }
+.pembuka .logo-garis { animation: gores .5s 1.25s cubic-bezier(.3, .6, .2, 1) both; }
 @keyframes gores { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes melaju { from { transform: translateX(-7%); } }
 @keyframes logo-pergi { to { transform: translateY(-24px); opacity: 0; } }
@@ -49,8 +49,9 @@ h1, h2, h3 { text-wrap: balance; word-spacing: .08em; }
 
 /* ---------- Menu ---------- */
 .st-key-bilah { justify-content: space-between; flex-wrap: nowrap; margin-bottom: 8px; }
-.merek { display: flex; align-items: center; }
-.merek img { width: auto; height: 48px; }
+/* Ukuran dan letak logo mengikuti layar 01 di prototype Figma: 98 x 33 di laptop, 74 x 25 di HP */
+.merek { box-sizing: border-box; height: 48px; padding-top: 19px; }
+.merek img { display: block; width: auto; height: 33px; }
 .st-key-menu { width: auto; flex: none; flex-wrap: nowrap; gap: 4px; padding: 5px; background: #fff; border-radius: 999px; box-shadow: var(--bayang); }
 [data-testid="stLayoutWrapper"]:has(> .st-key-menu), .st-key-menu > *, .st-key-menu [class*="st-key-menu_"] { width: auto; flex: none; }
 .st-key-menu a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: transparent; }
@@ -384,6 +385,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--tinta) !importa
   .st-key-menu { position: fixed; z-index: 100; left: 50%; bottom: 54px; transform: translateX(-50%); padding: 6px; box-shadow: 0 10px 34px rgba(16, 17, 20, .28); }
   .st-key-menu a { min-height: 48px; padding: 0 20px; }
   .st-key-menu [class*="st-key-menu_"]:not([class*="_kini"]) a p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .merek { padding-top: 17px; }
+  .merek img { height: 25px; }
   .kepala h1 { font-size: 1.85rem; }
   .langkah { width: 100%; }
   .langkah li { flex: 1; justify-content: center; padding: 9px 6px; }
